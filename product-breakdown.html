@@ -1,0 +1,869 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Noon · Product Breakdown — Pricing &amp; Billing</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="product-breakdown.css" />
+</head>
+<body data-view="structured">
+
+  <!-- ── Top chrome ──────────────────────────────────────────── -->
+  <div class="chrome">
+    <a href="index.html" style="display:inline-flex;align-items:center;gap:10px;">
+      <span class="chrome-glyph"></span>
+      <span style="font-weight:600">Noon</span>
+    </a>
+    <div class="chrome-bc">
+      <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M3.5 2L6.5 5L3.5 8" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+      <a href="index.html">Foundations</a>
+      <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M3.5 2L6.5 5L3.5 8" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+      <b>Product Breakdown</b>
+    </div>
+    <div class="chrome-spacer"></div>
+    <div class="view-toggle" id="view-toggle">
+      <button data-view="structured" data-on="1">
+        <svg viewBox="0 0 16 16" fill="none"><rect x="2" y="3" width="12" height="2.5" rx="0.5" fill="currentColor"/><rect x="2" y="7" width="6" height="6" rx="0.5" fill="currentColor"/><rect x="9.5" y="7" width="4.5" height="2.5" rx="0.5" fill="currentColor"/><rect x="9.5" y="10.5" width="4.5" height="2.5" rx="0.5" fill="currentColor"/></svg>
+        Structured
+      </button>
+      <button data-view="doc">
+        <svg viewBox="0 0 16 16" fill="none"><rect x="3" y="2" width="10" height="12" rx="1" fill="none" stroke="currentColor" stroke-width="1.2"/><line x1="5" y1="5" x2="11" y2="5" stroke="currentColor" stroke-width="1.2"/><line x1="5" y1="7.5" x2="11" y2="7.5" stroke="currentColor" stroke-width="1.2"/><line x1="5" y1="10" x2="9" y2="10" stroke="currentColor" stroke-width="1.2"/></svg>
+        Document
+      </button>
+    </div>
+    <span class="chrome-pill">v0.1 · May 2026</span>
+  </div>
+
+  <!-- ── Tab bar (sticky, structured view only) ──────────────── -->
+  <div class="tabbar" id="tabbar">
+    <div class="tabbar-inner" id="tab-row">
+      <button class="tab" data-tab="1" data-on="1"><span class="tab-num">01</span>Summary</button>
+      <button class="tab" data-tab="2"><span class="tab-num">02</span>Operating Principles</button>
+      <button class="tab" data-tab="3"><span class="tab-num">03</span>Key Decisions</button>
+      <button class="tab" data-tab="4"><span class="tab-num">04</span>Pricing &amp; Plans</button>
+      <button class="tab" data-tab="5"><span class="tab-num">05</span>Credits &amp; Metering</button>
+      <button class="tab" data-tab="6"><span class="tab-num">06</span>Enforcement &amp; Transitions</button>
+      <button class="tab" data-tab="7"><span class="tab-num">07</span>Operations</button>
+    </div>
+    <div class="subtabs" id="subtabs" hidden>
+      <div class="subtabs-inner" id="subtab-row"></div>
+    </div>
+  </div>
+
+  <!-- ── Page ─────────────────────────────────────────────────── -->
+  <div class="page has-toc">
+    <main class="col-doc">
+
+      <!-- Hero / framing (doc mode only) -->
+      <div class="doc-only" style="margin-bottom:48px;">
+        <div class="sec-eyebrow"><span class="tick"></span> Internal working document</div>
+        <h1 style="font-size:clamp(2.5rem,4.5vw,3.25rem);font-weight:600;letter-spacing:-0.035em;line-height:1.04;margin:0 0 16px;">Pricing &amp; Billing — Problem Decomposition</h1>
+        <p style="font-size:1.125rem;color:var(--noon-text-2);max-width:62ch;line-height:1.5;margin:0;text-wrap:pretty;">
+          Every position, tradeoff, and assumption behind Noon's pricing system. Decisions, what was rejected, and what we're betting on. Read top to bottom, or jump to a section.
+        </p>
+      </div>
+
+      <!-- ─────────── TAB 1 · Summary ─────────── -->
+      <section class="doc-section is-active" data-tab="1">
+        <a class="sec-anchor" id="sec-1"></a>
+        <div class="doc-divider"></div>
+        <div class="sec-eyebrow"><span class="tick"></span> 01 · Summary</div>
+        <h1 class="sec-title">Summary of positions</h1>
+        <p class="sec-framing">A consolidated view of every major position taken in this document. Start here.</p>
+
+        <div class="pos-grid">
+          <div class="pos-card">
+            <div class="pos-num">P-01</div>
+            <h3>Plans are workspace-scoped, not user-scoped</h3>
+            <p>A single user can hold multiple workspace memberships with independent plans and allocations. This reflects how professionals actually work — across multiple contexts with different financial relationships in each.</p>
+          </div>
+          <div class="pos-card">
+            <div class="pos-num">P-02</div>
+            <h3>Two billing cycles only: monthly and annual</h3>
+            <p>Annual carries a 20% price reduction <em>and</em> a 20% higher monthly request allocation. The two benefits serve different decision-makers — the admin who cares about cost, and the designer who cares about capacity.</p>
+          </div>
+          <div class="pos-card">
+            <div class="pos-num">P-03</div>
+            <h3>Credit cycle and billing cycle are independent</h3>
+            <p>Annual subscribers reset their request allocation monthly, not annually. This prevents hoarding and bingeing behaviour. Annual cancellations receive a prorated refund subject to a minimum retention period.</p>
+          </div>
+          <div class="pos-card">
+            <div class="pos-num">P-04</div>
+            <h3>AI resource model: monthly premium requests with fallback</h3>
+            <p>Not credits, not sessions. This resolves the context-window variance problem unique to a code-generating AI tool. Heavy users exhaust their budget faster — a natural, honest signal to upgrade. The product never hard-stops.</p>
+          </div>
+          <div class="pos-card">
+            <div class="pos-num">P-05</div>
+            <h3>Team credits: per-seat with an admin reserve pool</h3>
+            <p>Per-seat allocation gives individual members predictability. The reserve pool gives managers a tool to handle burst demand without going to procurement.</p>
+          </div>
+          <div class="pos-card">
+            <div class="pos-num">P-06</div>
+            <h3>Grace credits are unpredictable by design</h3>
+            <p>Predictable grace becomes expected entitlement. For B2C: two lifetime silent extensions for retention. For Enterprise: overage billing. Grace as a standard feature serves neither.</p>
+          </div>
+          <div class="pos-card">
+            <div class="pos-num">P-07</div>
+            <h3>The billing boundary follows the org hierarchy</h3>
+            <p>When a team member runs out of allocation, the resolution path goes to the manager, then the admin — not just to the billing owner. This mirrors how design teams actually operate.</p>
+          </div>
+          <div class="pos-card">
+            <div class="pos-num">P-08</div>
+            <h3>Build the ledger and metering service. Buy everything else.</h3>
+            <p>The ledger is core business logic. Payment processing, tax calculation, and transactional email are solved problems — buy specialist tools for all three.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ─────────── TAB 2 · Operating Principles ─────────── -->
+      <section class="doc-section" data-tab="2">
+        <a class="sec-anchor" id="sec-2"></a>
+        <div class="doc-divider"></div>
+        <div class="sec-eyebrow"><span class="tick"></span> 02 · Operating Principles</div>
+        <h1 class="sec-title">Operating principles</h1>
+        <p class="sec-framing">These positions hold across every decision in this document. Read these before anything else.</p>
+
+        <div class="principle">
+          <div class="p-num">PRINCIPLE 01</div>
+          <h3>AI inference cost is real and material.</h3>
+          <p>Noon is AI-native — the AI <em>is</em> the value proposition, not a feature sitting on top of it. Every generation, every code render, every design suggestion triggers LLM inference that Noon pays for. The billing system must recover this cost without destroying the experience of using the product.</p>
+        </div>
+        <div class="principle">
+          <div class="p-num">PRINCIPLE 02</div>
+          <h3>Creative flow is the product.</h3>
+          <p>Noon is used in a state of creative concentration. Designers are iterating rapidly, often against a deadline. Any billing mechanism that interrupts flow — a cost confirmation dialog, an unexpected wall, a confusing error — is not just bad UX. It is a direct attack on the core value of the product. Every enforcement and limit decision must be tested against this principle.</p>
+        </div>
+        <div class="principle">
+          <div class="p-num">PRINCIPLE 03</div>
+          <h3>Billing boundaries are emotional moments.</h3>
+          <p>When a user runs out of AI capacity mid-session, what they feel is not neutral. They feel frustrated, abandoned, or betrayed — depending on how the product handles it. The system's response to these moments shapes the long-term relationship with the user more than almost any other product experience.</p>
+        </div>
+        <div class="principle">
+          <div class="p-num">PRINCIPLE 04</div>
+          <h3>Trust is the primary currency.</h3>
+          <p>No surprise charges. No opaque limits. No punitive enforcement. The billing system must be something users can understand, predict, and trust — not something they fear.</p>
+        </div>
+      </section>
+
+      <!-- ─────────── TAB 3 · Key Decisions ─────────── -->
+      <section class="doc-section" data-tab="3">
+        <a class="sec-anchor" id="sec-3"></a>
+        <div class="doc-divider"></div>
+        <div class="sec-eyebrow"><span class="tick"></span> 03 · Key Decisions</div>
+        <h1 class="sec-title">Key decisions</h1>
+        <p class="sec-framing">Every major decision across all ten sections, with its tradeoff and assumption. A single-page reference for reviewers.</p>
+
+        <!-- 1 -->
+        <div class="kd-card">
+          <div class="kd-head"><span class="kd-num">§1</span><span class="kd-title">Pricing Strategy</span></div>
+          <div class="callout callout-decide"><div class="c-label">Decision</div><p>Hybrid model — subscription covers platform access and a defined monthly AI request allocation. Overages handled via top-up or model fallback.</p></div>
+          <div class="callout callout-tradeoff"><div class="c-label">Tradeoff Accepted</div><p>Introduces cognitive load (users must understand both their subscription and their AI allocation). Accepted because a pure subscription creates a cost structure that can't survive at scale.</p></div>
+          <div class="callout callout-assume"><div class="c-label">Assumption</div><p>Average inference cost per premium request, across all users on a given plan, can be made margin-positive at a competitively priced allocation. Must be validated quarterly as model costs evolve.</p></div>
+        </div>
+
+        <!-- 2 -->
+        <div class="kd-card">
+          <div class="kd-head"><span class="kd-num">§2</span><span class="kd-title">Plan Architecture</span></div>
+          <div class="callout callout-decide"><div class="c-label">Decision</div><p>Four tiers — Free, Pro, Teams, Enterprise — each representing a genuinely different user context. Plans are workspace-scoped, not user-scoped.</p></div>
+          <div class="callout callout-tradeoff"><div class="c-label">Tradeoff Accepted</div><p>Four tiers create a more complex pricing page than two. Addressed through persona-based framing (&ldquo;For individuals&rdquo;, &ldquo;For teams&rdquo;) rather than feature comparison tables.</p></div>
+          <div class="callout callout-assume"><div class="c-label">Assumption</div><p>Implied: four tiers map cleanly to four distinct market segments with sufficiently different needs and willingness to pay.</p></div>
+        </div>
+
+        <!-- 3 -->
+        <div class="kd-card">
+          <div class="kd-head"><span class="kd-num">§3</span><span class="kd-title">Billing Cycles</span></div>
+          <div class="callout callout-decide"><div class="c-label">Decision</div><p>Monthly and annual only. Annual = 20% price reduction + 20% higher monthly request allocation. Credit cycle and billing cycle are independent. Annual cancellations get prorated refunds subject to a 3-month minimum.</p></div>
+          <div class="callout callout-tradeoff"><div class="c-label">Tradeoff Accepted</div><p>Removing the lock-in fear (via refund policy) increases annual conversions but costs some refunds. Accepted — a user who feels trapped is more damaging than the refund cost at this stage.</p></div>
+          <div class="callout callout-assume"><div class="c-label">Assumption</div><p>The cash discount and credit increase serve different decision-makers (admin vs. designer) and must both be present. Collapsing to one benefit leaves value on the table for the other.</p></div>
+        </div>
+
+        <!-- 4 -->
+        <div class="kd-card">
+          <div class="kd-head"><span class="kd-num">§4</span><span class="kd-title">Billing Entity Model</span></div>
+          <div class="callout callout-decide"><div class="c-label">Decision</div><p>Three layers — User (identity), Seat (workspace membership), Workspace (billing entity). For Teams: Admin, Manager, and Member roles. The Manager role allows delegation of credit allocation without escalating to billing admin.</p></div>
+          <div class="callout callout-tradeoff"><div class="c-label">Tradeoff Accepted</div><p>Implied complexity of a three-layer model vs. simpler user-scoped billing. Accepted because it reflects real organisational structures.</p></div>
+          <div class="callout callout-assume"><div class="c-label">Assumption</div><p>A user's data and projects within one workspace are completely invisible to admins and members of any other workspace, even if the same user identity appears in both. Workspace data isolation is non-negotiable.</p></div>
+        </div>
+
+        <!-- 5 -->
+        <div class="kd-card">
+          <div class="kd-head"><span class="kd-num">§5</span><span class="kd-title">Credit Architecture &amp; AI Metering</span></div>
+          <div class="callout callout-decide"><div class="c-label">Decision</div><p>Monthly premium request limit with model fallback. All actions cost one request regardless of complexity. When exhausted, product falls back to a lighter model — no hard stop. Difficulty indicators (yellow/red) give directional awareness without numerical cost anxiety.</p></div>
+          <div class="callout callout-tradeoff"><div class="c-label">Tradeoff Accepted</div><p>Noon absorbs variance in per-request cost. A request that costs 10&times; the average erodes margin for that user. Managed by conservative request limits at lower tiers and quarterly P80 cost monitoring.</p></div>
+          <div class="callout callout-assume"><div class="c-label">Assumption</div><p>Reserve pool sized at ~15% of total org allocation in v1 (fixed). Configurable by admin in v2.</p></div>
+        </div>
+
+        <!-- 6 -->
+        <div class="kd-card">
+          <div class="kd-head"><span class="kd-num">§6</span><span class="kd-title">Enforcement &amp; Billing Boundary</span></div>
+          <div class="callout callout-decide"><div class="c-label">Decision</div><p>Progressive in-canvas warnings at 75%, 90%, and full depletion. At depletion, fallback model activates silently. Grace credits are not a standard feature — deployed at Noon's discretion, max twice per B2C user's lifetime, silently. Enterprise uses contractual overage billing instead.</p></div>
+          <div class="callout callout-tradeoff"><div class="c-label">Tradeoff Accepted</div><p>Predictable grace becomes expected entitlement, so grace must remain unpredictable to preserve its value. Teams and Enterprise don't get grace at all — the reserve pool and overage billing serve those contexts instead.</p></div>
+          <div class="callout callout-assume"><div class="c-label">Assumption</div><p>Two lifetime silent grace extensions are sufficient for B2C retention purposes. Calibration should be reviewed when churn data at the depletion moment is available.</p></div>
+        </div>
+
+        <!-- 7 -->
+        <div class="kd-card">
+          <div class="kd-head"><span class="kd-num">§7</span><span class="kd-title">Plan Transitions &amp; Edge Cases</span></div>
+          <div class="callout callout-decide"><div class="c-label">Decision</div><p>On upgrade — new billing date is upgrade date, old plan prorated as credit, new allocation given immediately. On downgrade — honoured through cycle end, admin chooses which seats to remove. On cancellation — access through paid period, top-up credits valid 30 days post-cancellation. Failed payments — retry at day 0, 3, 7; AI features remain live throughout retry window.</p></div>
+          <div class="callout callout-tradeoff"><div class="c-label">Tradeoff Accepted</div><p>Prorating seat removals as credits (not cash refunds) may feel less generous to admins. Accepted — the workspace made an annual commitment and seat reductions within the cycle don't unwind it. This must be communicated clearly at purchase, not at removal.</p></div>
+          <div class="callout callout-assume"><div class="c-label">Assumption</div><p>The most common reason for removing a team member is that they've left the organisation — immediate access revocation is a security requirement, not a billing choice.</p></div>
+        </div>
+
+        <!-- 8 -->
+        <div class="kd-card">
+          <div class="kd-head"><span class="kd-num">§8</span><span class="kd-title">Tax Implications</span></div>
+          <div class="callout callout-decide"><div class="c-label">Decision</div><p>Integrate a dedicated tax calculation service from the first transaction. Support tax exemption certificate upload for qualifying Enterprise accounts.</p></div>
+          <div class="callout callout-tradeoff"><div class="c-label">Tradeoff Accepted</div><p>In v1, subscription fees and top-up purchases are treated with the same tax logic. The distinction between SaaS subscriptions and prepaid digital goods may result in different taxability in some states. Risk of conservative over-collection accepted until scale makes the distinction financially material.</p></div>
+          <div class="callout callout-assume"><div class="c-label">Assumption</div><p>Tax exemption certificate upload and validation is required before the first enterprise contract is signed.</p></div>
+        </div>
+
+        <!-- 9 -->
+        <div class="kd-card">
+          <div class="kd-head"><span class="kd-num">§9</span><span class="kd-title">Finance Reconciliation</span></div>
+          <div class="callout callout-decide"><div class="c-label">Decision</div><p>Two outputs — a real-time billing dashboard (operational, exportable CSV) and an automated monthly report (invoice reconciliation, available as CSV and PDF). Enterprise accounts get an API endpoint for programmatic billing data pull.</p></div>
+          <div class="callout callout-tradeoff"><div class="c-label">Tradeoff Accepted</div><p>Implied effort of building two distinct reporting outputs. Accepted because a billing system that can't explain AI cost variance is a liability, not an asset.</p></div>
+          <div class="callout callout-assume"><div class="c-label">Assumption</div><p>Revenue recognition approach (purchase vs. consumption for top-up credits; monthly recognition for annual subscriptions) requires finance sign-off before the first annual plan or credit purchase is processed. This document flags it as a requirement but does not prescribe the answer.</p></div>
+        </div>
+
+        <!-- 10 -->
+        <div class="kd-card">
+          <div class="kd-head"><span class="kd-num">§10</span><span class="kd-title">Build vs. Buy</span></div>
+          <div class="callout callout-decide"><div class="c-label">Decision</div><p>Buy — payment processing (Stripe), tax calculation, transactional email. Build — credit/request ledger, metering service. Hybrid — analytics (Stripe for financial metrics, custom queries against credit ledger for product metrics).</p></div>
+          <div class="callout callout-tradeoff"><div class="c-label">Tradeoff Accepted</div><p>Building the ledger means owning a financial system of record. The upside is full control over business logic specific to Noon's model. The downside is that any bugs are Noon's problem.</p></div>
+          <div class="callout callout-assume"><div class="c-label">Assumption</div><p>The ledger is technically simple (append-only table, balance derived as sum of entries, never stored directly) but the business logic it encodes is specific enough to Noon that no off-the-shelf tool handles it correctly.</p></div>
+        </div>
+      </section>
+
+      <!-- ─────────── TAB 4 · Pricing & Plans ─────────── -->
+
+      <!-- §1 Pricing Strategy -->
+      <section class="doc-section" data-tab="4" data-subtab="4.1">
+        <a class="sec-anchor" id="sec-4-1"></a>
+        <div class="doc-divider"></div>
+        <div class="sec-eyebrow"><span class="tick"></span> 04 · Pricing &amp; Plans &nbsp;&middot;&nbsp; §1</div>
+        <h1 class="sec-title">Pricing strategy</h1>
+        <p class="sec-framing">How do you price a product where platform access has fixed marginal cost, but AI capabilities have real and variable cost per request?</p>
+
+        <h2 class="block-title">The core tension <span class="meta">two cost models, one product</span></h2>
+        <div class="split2">
+          <div>
+            <h4>Platform access</h4>
+            <ul>
+              <li>Fixed marginal cost</li>
+              <li>Same cost whether user opens once/week or daily</li>
+              <li>Suits flat subscription pricing</li>
+            </ul>
+          </div>
+          <div>
+            <h4>AI capabilities</h4>
+            <ul>
+              <li>Variable cost per request</li>
+              <li>Cost varies by request complexity and codebase size</li>
+              <li>Suits consumption pricing</li>
+            </ul>
+          </div>
+        </div>
+
+        <h2 class="block-title">Options considered <span class="meta">3 approaches</span></h2>
+        <table class="tbl">
+          <thead><tr><th class="col-narrow">Approach</th><th>Description</th><th class="col-wide">Why rejected</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Pure subscription</strong><br/><span style="font-size:12px;color:var(--noon-text-2)">Figma model</span></td><td>Flat fee, unlimited AI</td><td>AI is Noon's core product, not secondary. Heavy users erode margin structurally at scale.</td></tr>
+            <tr><td><strong>Pure consumption</strong></td><td>Pay per AI action</td><td>Makes Noon feel like a utility. Iteration is fundamental — charging per iteration changes creative psychology and degrades output quality.</td></tr>
+            <tr class="selected"><td><span class="check">&#10003;</span><strong>Hybrid model</strong></td><td>Subscription covers platform + defined monthly AI allocation. Overages via top-up or model fallback.</td><td><strong>Selected</strong> &mdash; preserves predictability while making AI a scoped resource, not a structural liability.</td></tr>
+          </tbody>
+        </table>
+
+        <div class="callout callout-decide">
+          <div class="c-label">Decision</div>
+          <p>We adopt the hybrid model. The subscription is the access contract; the AI allocation is a monthly budget of premium requests. These are conceptually distinct and must be communicated as such.</p>
+        </div>
+        <div class="callout callout-tradeoff">
+          <div class="c-label">Tradeoff Accepted</div>
+          <p>The hybrid model introduces cognitive load. Users must understand two things &mdash; what their subscription gives them and what their AI allocation covers. This creates a communication and onboarding obligation that a pure subscription would not.</p>
+        </div>
+        <div class="callout callout-assume">
+          <div class="c-label">Assumption</div>
+          <p>Average inference cost per premium request, across all users on a given plan, can be made margin-positive at a competitively priced allocation. This must be validated against actual LLM cost data and reviewed quarterly as model costs evolve.</p>
+        </div>
+      </section>
+
+      <!-- §2 Plan Architecture -->
+      <section class="doc-section" data-tab="4" data-subtab="4.2">
+        <a class="sec-anchor" id="sec-4-2"></a>
+        <div class="doc-divider"></div>
+        <div class="sec-eyebrow"><span class="tick"></span> 04 · Pricing &amp; Plans &nbsp;&middot;&nbsp; §2</div>
+        <h1 class="sec-title">Plan architecture</h1>
+        <p class="sec-framing">How many tiers, and what does each tier represent? Plan architecture is a statement about who the product is for.</p>
+
+        <div class="explainer">
+          <div class="ex-label">The workspace model</div>
+          <p>Plans in Noon are workspace-scoped, not user-scoped. A user has one identity (single email + auth). They can belong to multiple workspaces. Each workspace carries exactly one plan, with one billing owner and one independent AI allocation.</p>
+          <p><strong>Example.</strong> A designer can have a personal Pro workspace, be a member of their employer's Teams workspace, and be a contractor in a separate Enterprise workspace &mdash; all under one login.</p>
+          <p><strong>Onboarding implication.</strong> We do not ask users at signup whether they are individual or enterprise. We create a personal workspace by default. Forcing a binary decision at signup is a conversion killer.</p>
+        </div>
+
+        <h2 class="block-title">Plan tiers <span class="meta">4 tiers, persona-based</span></h2>
+        <table class="tbl">
+          <thead>
+            <tr><th style="width:18%">&nbsp;</th><th>Free</th><th>Pro</th><th>Teams</th><th>Enterprise</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="scenario">Who it's for</td><td>Acquisition funnel</td><td>Individual professional / freelancer</td><td>Orgs with multiple collaborators</td><td>Orgs requiring procurement</td></tr>
+            <tr><td class="scenario">AI allocation</td><td>Intentionally constrained</td><td>Meaningful monthly allocation</td><td>Per-seat + org reserve pool</td><td>Contracted, with overage billing</td></tr>
+            <tr><td class="scenario">Exports</td><td>Watermarked</td><td>All formats, no watermark</td><td>All formats, no watermark</td><td>All formats, no watermark</td></tr>
+            <tr><td class="scenario">Admin layer</td><td>None</td><td>None</td><td>Admin / Manager / Member</td><td>Full enterprise controls</td></tr>
+            <tr><td class="scenario">Self-serve</td><td>Yes</td><td>Yes</td><td>Yes</td><td>No &mdash; sales conversation</td></tr>
+            <tr><td class="scenario">Billing</td><td>Free</td><td>Card, self-serve</td><td>Card, self-serve</td><td>PO / Net-30 invoice</td></tr>
+            <tr><td class="scenario">SLA / Support</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>Contractual SLA + dedicated support</td></tr>
+          </tbody>
+        </table>
+
+        <div class="callout callout-tradeoff">
+          <div class="c-label">Tradeoff Accepted</div>
+          <p>Four tiers create a more complex pricing page than two. Addressed through persona-based framing (&ldquo;For individuals&rdquo;, &ldquo;For teams&rdquo;) rather than feature comparison tables, which produce analysis paralysis.</p>
+        </div>
+      </section>
+
+      <!-- §3 Billing Cycles -->
+      <section class="doc-section" data-tab="4" data-subtab="4.3">
+        <a class="sec-anchor" id="sec-4-3"></a>
+        <div class="doc-divider"></div>
+        <div class="sec-eyebrow"><span class="tick"></span> 04 · Pricing &amp; Plans &nbsp;&middot;&nbsp; §3</div>
+        <h1 class="sec-title">Billing cycles &amp; commitment architecture</h1>
+        <p class="sec-framing">Billing cycles introduce a second timeline into the product &mdash; one for when the user pays, and one for when their AI request budget resets. These two clocks must be designed explicitly.</p>
+
+        <h2 class="block-title">Options considered <span class="meta">6 approaches</span></h2>
+        <table class="tbl">
+          <thead><tr><th class="col-narrow">Approach</th><th>Description</th><th class="col-wide">Why rejected</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Quarterly / half-yearly cycles</strong></td><td>Additional intervals alongside monthly/annual</td><td>Legacy enterprise artefacts. No structural role in self-serve. Add cognitive load with no genuine user need.</td></tr>
+            <tr><td><strong>&ldquo;2 months free&rdquo; framing</strong></td><td>Common marketing approach for annual discount</td><td>Breaks for first-time users &mdash; no monthly billing relationship to anchor &ldquo;free&rdquo; against.</td></tr>
+            <tr><td><strong>&ldquo;Pay for 10, get 12&rdquo;</strong></td><td>Mathematically accurate</td><td>Implies monthly price is the real unit and annual is a workaround. Manufactures false surplus.</td></tr>
+            <tr><td><strong>Credit increase only</strong></td><td>Annual benefit = more credits only</td><td>Only delivers value to heavy users. Doesn't land with the admin making the commitment decision.</td></tr>
+            <tr><td><strong>Cash discount only</strong></td><td>Annual benefit = lower price only</td><td>Misses the designer who cares about capacity. Credits are the margin-efficient benefit &mdash; a 20% credit increase is a contingent cost vs. a certain revenue loss.</td></tr>
+            <tr class="selected"><td><span class="check">&#10003;</span><strong>Monthly + Annual, both benefits</strong></td><td>20% price reduction + 20% higher monthly allocation. Communicated as &ldquo;save 20%&rdquo;.</td><td><strong>Selected</strong> &mdash; the two benefits serve different decision-makers. Together they make the annual case without requiring mental arithmetic.</td></tr>
+          </tbody>
+        </table>
+
+        <div class="callout callout-decide">
+          <div class="c-label">Decision</div>
+          <p>Noon offers two billing cycles: monthly and annual. Annual = 20% price reduction + 20% higher monthly request allocation. Discount communicated as &ldquo;save 20%&rdquo; &mdash; unambiguous, comparable across tools, honest.</p>
+          <p style="margin-top:10px"><strong>Critical distinction.</strong> The credit cycle and billing cycle are independent. Annual subscribers receive a monthly request allocation that resets every 30 days. A monthly reset creates consistent usage rhythm regardless of how the subscription is billed. The billing dashboard shows both dates &mdash; annual renewal and monthly credit reset &mdash; clearly labelled as distinct.</p>
+        </div>
+
+        <h2 class="block-title">Billing cycle rules</h2>
+        <table class="tbl">
+          <thead><tr><th class="col-narrow">Scenario</th><th>Rule</th></tr></thead>
+          <tbody>
+            <tr><td class="scenario">Annual cancellation</td><td>Prorated refund for remaining complete months, subject to <strong>3-month minimum</strong> retention</td></tr>
+            <tr><td class="scenario">Mid-cycle seat addition (Teams)</td><td>Cost prorated to cycle end, charged on next invoice</td></tr>
+            <tr><td class="scenario">Mid-cycle seat removal (Teams)</td><td>Prorated credit applied to next renewal &mdash; <strong>no mid-cycle cash refund</strong></td></tr>
+            <tr><td class="scenario">Unused subscription requests on cancellation</td><td>Expire at cycle end &mdash; no refund</td></tr>
+            <tr><td class="scenario">Purchased top-up credits on cancellation</td><td>Remain valid <strong>30 days post-cancellation</strong>, then lapse</td></tr>
+          </tbody>
+        </table>
+
+        <div class="callout callout-tradeoff">
+          <div class="c-label">Tradeoff Accepted</div>
+          <p>Removing lock-in fear via a refund policy increases annual conversions but costs some refunds. A user who feels trapped is more damaging to Noon at this stage than the cost of the refund itself.</p>
+        </div>
+        <div class="callout callout-assume">
+          <div class="c-label">Assumption</div>
+          <p>Seat removal mid-cycle credit policy (credit to next invoice, not cash refund) must be communicated clearly at the point of seat purchase &mdash; not surfaced for the first time at the point of removal.</p>
+        </div>
+      </section>
+
+      <!-- ─────────── TAB 5 · Credits & Metering ─────────── -->
+
+      <!-- §4 Billing Entity Model -->
+      <section class="doc-section" data-tab="5" data-subtab="5.1">
+        <a class="sec-anchor" id="sec-5-1"></a>
+        <div class="doc-divider"></div>
+        <div class="sec-eyebrow"><span class="tick"></span> 05 · Credits &amp; Metering &nbsp;&middot;&nbsp; §4</div>
+        <h1 class="sec-title">Billing entity model</h1>
+        <p class="sec-framing">Who pays, who manages, and who uses the product are three different roles that may or may not be held by the same person.</p>
+
+        <h2 class="block-title">Three layers</h2>
+        <div class="layers">
+          <div class="layer"><div class="l-name">User</div><div class="l-def">An individual with a login and identity (email + auth credential).</div></div>
+          <div class="layer"><div class="l-name">Seat</div><div class="l-def">A user's membership in a specific workspace, with its own credit allocation and role.</div></div>
+          <div class="layer"><div class="l-name">Workspace</div><div class="l-def">The billing entity &mdash; carries a plan, a billing owner, and an AI allocation.</div></div>
+        </div>
+
+        <h2 class="block-title">How layers collapse by plan</h2>
+        <table class="tbl">
+          <thead><tr><th class="col-narrow">Plan</th><th>User = Seat = Billing Owner?</th></tr></thead>
+          <tbody>
+            <tr><td class="scenario">Free / Pro (personal workspace)</td><td><strong>Yes</strong> &mdash; all three collapse into one person</td></tr>
+            <tr><td class="scenario">Teams</td><td><strong>No</strong> &mdash; billing owner (admin) is separate from members and managers</td></tr>
+            <tr><td class="scenario">Enterprise</td><td><strong>No</strong> &mdash; billing owner may be a finance contact who never logs into the product</td></tr>
+          </tbody>
+        </table>
+
+        <h2 class="block-title">Teams roles</h2>
+        <table class="tbl">
+          <thead><tr><th class="col-narrow">Role</th><th>Permissions</th></tr></thead>
+          <tbody>
+            <tr><td class="scenario">Admin</td><td>Billing, configuration, full visibility into all seats and usage</td></tr>
+            <tr><td class="scenario">Manager</td><td>Can approve credit requests from members up to a limit set by admin. Cannot access billing.</td></tr>
+            <tr><td class="scenario">Member</td><td>Uses the product. Sees only their own allocation.</td></tr>
+          </tbody>
+        </table>
+
+        <div class="explainer">
+          <div class="ex-label">Why the manager role matters</div>
+          <p>In a real design organisation, a designer who runs out of credits doesn't go to the finance department &mdash; they go to their head of design. The Manager role allows the head of design to approve additional allocation without escalating to the billing admin. This maps to how design teams actually operate.</p>
+        </div>
+
+        <div class="callout callout-assume">
+          <div class="c-label">Assumption</div>
+          <p>A user's data and projects within one workspace are completely invisible to admins and members of any other workspace, even if the same user identity appears in both. Workspace data isolation is a non-negotiable privacy and security requirement.</p>
+        </div>
+      </section>
+
+      <!-- §5 Credit Architecture -->
+      <section class="doc-section" data-tab="5" data-subtab="5.2">
+        <a class="sec-anchor" id="sec-5-2"></a>
+        <div class="doc-divider"></div>
+        <div class="sec-eyebrow"><span class="tick"></span> 05 · Credits &amp; Metering &nbsp;&middot;&nbsp; §5</div>
+        <h1 class="sec-title">Credit architecture &amp; AI metering</h1>
+        <p class="sec-framing">Credits are an abstraction layer between users and the real cost of AI inference. Noon's specific challenge: inference cost varies enormously by codebase size. A &ldquo;generate component&rdquo; request for a team with 200 components is orders of magnitude more expensive than the same request for a new user with an empty project.</p>
+
+        <h2 class="block-title">Options considered <span class="meta">4 approaches</span></h2>
+        <table class="tbl">
+          <thead><tr><th class="col-narrow">Approach</th><th>Description</th><th class="col-wide">Why rejected</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Variable credits</strong></td><td>Charge credits proportional to actual token consumption</td><td>Worst UX &mdash; users cannot know cost before acting. Incentivises shorter prompts, which produces worse outputs.</td></tr>
+            <tr><td><strong>Category-based fixed credits</strong></td><td>Each action type carries a fixed cost regardless of context</td><td>Solves user-facing predictability but creates a structural margin problem. Variance from codebase size is too large to flatten into categories.</td></tr>
+            <tr><td><strong>Session-based limits</strong></td><td>N sessions per period, then wait for reset</td><td>Session boundaries are ambiguous in Noon's workflow. Builds in enforced downtime in a tool that should be a designer's primary environment.</td></tr>
+            <tr class="selected"><td><span class="check">&#10003;</span><strong>Monthly premium request limit + fallback model</strong></td><td>Each AI action = 1 premium request, regardless of complexity. At exhaustion, falls back to a lighter model &mdash; no hard stop.</td><td><strong>Selected</strong> &mdash; resolves context-window variance, preserves creative flow, gives heavy users a natural signal to upgrade.</td></tr>
+          </tbody>
+        </table>
+
+        <div class="callout callout-decide">
+          <div class="c-label">Decision</div>
+          <p>We adopt monthly premium request limits with model fallback. Whether a request costs 2,000 or 20,000 tokens, it consumes one premium request. Noon prices the limit per plan at a level where the average cost per request is margin-positive. The fallback model preserves creative flow &mdash; there is never a moment where the product simply stops.</p>
+        </div>
+
+        <h2 class="block-title">Credit types &amp; consumption order</h2>
+        <table class="tbl">
+          <thead><tr><th style="width:14%">Priority</th><th class="col-narrow">Credit type</th><th>Description</th></tr></thead>
+          <tbody>
+            <tr><td><strong>1st</strong></td><td class="scenario">Seat allocation</td><td>Monthly requests allocated from the subscription</td></tr>
+            <tr><td><strong>2nd</strong></td><td class="scenario">Reserve pool</td><td>Org-level pool held for manager distribution (Teams/Enterprise only)</td></tr>
+            <tr><td><strong>3rd</strong></td><td class="scenario">Top-up credits</td><td>Purchased credits outside the subscription cycle</td></tr>
+          </tbody>
+        </table>
+        <p style="font-size:14.5px;color:var(--noon-text-2);margin-top:6px;">The user sees a single number: requests remaining. The draw order happens invisibly.</p>
+
+        <h2 class="block-title">Difficulty indicators</h2>
+        <table class="tbl">
+          <thead><tr><th class="col-narrow">Indicator</th><th>Shown for</th><th class="col-narrow">Behaviour</th></tr></thead>
+          <tbody>
+            <tr><td><strong>None</strong></td><td>Light operations (quick suggestions, small style adjustments, iterative refinements)</td><td>No indicator shown</td></tr>
+            <tr><td><span class="dot-y"></span><strong>Yellow</strong></td><td>Medium operations (component generation, code export for existing elements)</td><td>Yellow indicator on action trigger</td></tr>
+            <tr><td><span class="dot-r"></span><strong>Red</strong></td><td>Heavy operations (full page generation, large codebase reasoning, system-wide token changes)</td><td>Red indicator on action trigger</td></tr>
+          </tbody>
+        </table>
+        <p style="font-size:14.5px;color:var(--noon-text-2);">These are purely directional. No number shown. Action is not blocked. Users in flow can ignore entirely.</p>
+
+        <div class="callout callout-tradeoff">
+          <div class="c-label">Tradeoff Accepted</div>
+          <p>Noon absorbs variance in per-request cost. A request that costs 10&times; the average erodes margin for that user. Managed by setting request limits conservatively for lower tiers, monitoring P80 cost per request per plan, and adjusting at future billing cycles. Pro should suffice for most users. Heavy users have a clear path: top-up on autopay or upgrade.</p>
+        </div>
+        <div class="callout callout-assume">
+          <div class="c-label">Assumption</div>
+          <p>Reserve pool is sized at ~15% of total org allocation in v1 (fixed). Configurable by admin in v2.</p>
+        </div>
+      </section>
+
+      <!-- ─────────── TAB 6 · Enforcement & Transitions ─────────── -->
+
+      <!-- §6 Billing Boundary -->
+      <section class="doc-section" data-tab="6" data-subtab="6.1">
+        <a class="sec-anchor" id="sec-6-1"></a>
+        <div class="doc-divider"></div>
+        <div class="sec-eyebrow"><span class="tick"></span> 06 · Enforcement &amp; Transitions &nbsp;&middot;&nbsp; §6</div>
+        <h1 class="sec-title">Enforcement &amp; the billing boundary</h1>
+        <p class="sec-framing">When a user exhausts their allocation, what happens? This is the most emotionally loaded moment in the billing system. The correct response leaves users feeling respected, not ambushed.</p>
+
+        <h2 class="block-title">Progressive warning system</h2>
+        <table class="tbl">
+          <thead><tr><th class="col-narrow">Threshold</th><th>What happens</th></tr></thead>
+          <tbody>
+            <tr><td class="scenario">75% depleted</td><td>In-canvas warning appears</td></tr>
+            <tr><td class="scenario">90% depleted</td><td>In-canvas warning appears</td></tr>
+            <tr><td class="scenario">100% depleted</td><td>Fallback model activates <strong>silently</strong>. Persistent (non-intrusive) banner shows options: top up, upgrade, or wait for next cycle.</td></tr>
+          </tbody>
+        </table>
+
+        <h2 class="block-title">Grace credits &mdash; options considered</h2>
+        <table class="tbl">
+          <thead><tr><th class="col-narrow">Approach</th><th>Description</th><th class="col-wide">Why rejected</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Standard grace buffer</strong></td><td>All users get N grace credits at depletion automatically</td><td>Predictable grace gets priced into behaviour. Users plan to use it. The advertised &ldquo;500 credits&rdquo; becomes &ldquo;550 expected.&rdquo; Cost absorbed by Noon every month on every account.</td></tr>
+            <tr class="selected"><td><span class="check">&#10003;</span><strong>Unpredictable, lifetime-limited (B2C)</strong></td><td>Used max twice per user lifetime. Triggered silently. User doesn't know in advance they will receive it. Never communicated as a feature.</td><td><strong>Selected</strong> &mdash; value comes from unpredictability. Serves retention without becoming entitlement.</td></tr>
+          </tbody>
+        </table>
+
+        <h2 class="block-title">Grace by plan type</h2>
+        <table class="tbl">
+          <thead><tr><th class="col-narrow">Plan</th><th>Grace model</th></tr></thead>
+          <tbody>
+            <tr><td class="scenario">Free / Pro</td><td>Max 2 lifetime silent extensions, at Noon's discretion. Typically used in first months to prevent early churn.</td></tr>
+            <tr><td class="scenario">Teams</td><td>No grace at seat level. Managers draw from the reserve pool. Explicit, accountable action.</td></tr>
+            <tr><td class="scenario">Enterprise</td><td>No grace. Usage beyond contracted allocation billed as overage at pre-agreed rate on next invoice. No hard stop.</td></tr>
+          </tbody>
+        </table>
+
+        <div class="callout callout-decide">
+          <div class="c-label">Decision</div>
+          <p>Progressive in-canvas warnings at 75%, 90%, and full depletion. Fallback model activates silently at exhaustion. Grace is never a standard feature &mdash; it is an unpredictable retention tool for B2C only, used a maximum of twice per user's lifetime. Enterprise uses overage billing.</p>
+        </div>
+
+        <h2 class="block-title">The org hierarchy at the billing boundary</h2>
+        <p style="font-size:14.5px;color:var(--noon-text-2);">When a team member exhausts allocation:</p>
+        <div class="flow">
+          <div class="flow-step"><div class="fs-num">1</div><div class="fs-body">If reserve pool credits exist <strong>+ manager has authority</strong> &rarr; manager gets in-product/Slack notification with one-click approval.</div></div>
+          <div class="flow-step"><div class="fs-num">2</div><div class="fs-body">Member sees: “You are running low on credits. Top up or ask your admin/manager to grant more credits.” — no pricing, no plan options shown to the member.</div></div>
+          <div class="flow-step"><div class="fs-num">3</div><div class="fs-body">If no reserve pool credits &rarr; manager notified with link to request from admin. Admin can purchase top-up or adjust reserve pool.</div></div>
+        </div>
+
+        <div class="callout callout-tradeoff">
+          <div class="c-label">Tradeoff Accepted</div>
+          <p>Unpredictable grace means Noon cannot communicate it as a feature on the pricing page. Its value comes precisely from its unpredictability &mdash; making it predictable destroys it.</p>
+        </div>
+        <div class="callout callout-assume">
+          <div class="c-label">Assumption</div>
+          <p>Two lifetime silent grace extensions are sufficient for B2C retention. Calibration should be reviewed when churn data at the depletion moment is available.</p>
+        </div>
+      </section>
+
+      <!-- §7 Plan Transitions -->
+      <section class="doc-section" data-tab="6" data-subtab="6.2">
+        <a class="sec-anchor" id="sec-6-2"></a>
+        <div class="doc-divider"></div>
+        <div class="sec-eyebrow"><span class="tick"></span> 06 · Enforcement &amp; Transitions &nbsp;&middot;&nbsp; §7</div>
+        <h1 class="sec-title">Plan transitions &amp; edge cases</h1>
+        <p class="sec-framing">Every transition needs a defined rule that feels fair to the user and is financially sound for Noon. Edge cases are where trust is most often damaged &mdash; not through malice but through ambiguous rules that produce unexpected outcomes.</p>
+
+        <h2 class="block-title">Plan transition rules</h2>
+        <table class="tbl">
+          <thead><tr><th class="col-narrow">Transition</th><th>Rule</th></tr></thead>
+          <tbody>
+            <tr><td class="scenario">Upgrade</td><td>New billing date = upgrade date. Old plan's remaining days prorated as credit against new invoice. <strong>New plan's full request allocation given immediately.</strong> <span style="color:var(--noon-text-2)">(Reason: user upgraded because they hit a limit &mdash; prorating the new allocation means they gain nothing in the near term.)</span></td></tr>
+            <tr><td class="scenario">Downgrade</td><td>Current plan honoured through end of billing cycle. Switch happens at renewal. <strong>Admin must explicitly select which seats are removed</strong> &mdash; system does not decide automatically.</td></tr>
+            <tr><td class="scenario">Cancellation</td><td>Access continues through end of paid period. Subscription requests expire at cycle end. Purchased top-up credits valid <strong>30 days post-cancellation</strong>, then lapse. No refunds on unused subscription requests.</td></tr>
+            <tr><td class="scenario">Team member removed</td><td><strong>Access revoked immediately.</strong> Prorated seat cost for remaining days credited against next invoice. <span style="color:var(--noon-text-2)">(Reason: most common cause is member leaving the org &mdash; immediate deactivation is a security requirement.)</span></td></tr>
+          </tbody>
+        </table>
+
+        <h2 class="block-title">Failed payment handling</h2>
+        <table class="tbl">
+          <thead><tr><th class="col-narrow">Plan type</th><th>Retry cadence</th><th>Access during retry</th><th>Suspension threshold</th></tr></thead>
+          <tbody>
+            <tr><td class="scenario">Individual Pro (card)</td><td class="rule">Day 0, Day 3, Day 7</td><td>AI features remain live until credits expire</td><td>After retry window, if unresolved</td></tr>
+            <tr><td class="scenario">Teams (card)</td><td class="rule">Day 0, Day 3, Day 7</td><td>AI features remain live until credits expire. Post which only canvas access is live</td><td>Day 30 (losing a team's access is higher stakes)</td></tr>
+            <tr><td class="scenario">Enterprise (invoice)</td><td class="rule">No automated retry &mdash; CS escalation</td><td>Continues per contract</td><td>30 days past due: reminder. 45: formal notice. 60: suspension with 14-day notice.</td></tr>
+          </tbody>
+        </table>
+
+        <div class="callout callout-tradeoff">
+          <div class="c-label">Tradeoff Accepted</div>
+          <p>Prorating seat removals as a credit to the next invoice (not a cash refund) may feel less generous to admins. Accepted &mdash; the workspace made an annual commitment and individual seat reductions within the cycle don't unwind it. This must be communicated clearly at the point of seat purchase.</p>
+        </div>
+        <div class="callout callout-assume">
+          <div class="c-label">Assumption</div>
+          <p>The most common reason for removing a team member is that they've left the organisation. Immediate access revocation on removal is treated as a security requirement, not a billing edge case.</p>
+        </div>
+      </section>
+
+      <!-- ─────────── TAB 7 · Operations ─────────── -->
+
+      <!-- §8 Tax -->
+      <section class="doc-section" data-tab="7" data-subtab="7.1">
+        <a class="sec-anchor" id="sec-7-1"></a>
+        <div class="doc-divider"></div>
+        <div class="sec-eyebrow"><span class="tick"></span> 07 · Operations &nbsp;&middot;&nbsp; §8</div>
+        <h1 class="sec-title">Tax implications</h1>
+        <p class="sec-framing">US sales tax on software is not uniform. Whether a SaaS subscription is taxable depends on the state where the customer is located. Getting this wrong creates retroactive liability.</p>
+
+        <div class="callout callout-decide">
+          <div class="c-label">Decision</div>
+          <p>Integrate a dedicated tax calculation service from the first transaction. These tools connect directly to Stripe, determine taxability by customer location and product type, apply the correct rate, and produce the tax line items required on compliant invoices. Engineering cost: a few days of integration. The alternative &mdash; maintaining state-by-state tax logic in-house &mdash; is a full-time compliance function.</p>
+        </div>
+
+        <div class="explainer">
+          <div class="ex-label">Enterprise tax exemption</div>
+          <p>Enterprise accounts may hold tax exemption certificates for qualifying organisations (nonprofits, government entities, qualifying resellers). The billing system must support uploading and validating these certificates.</p>
+        </div>
+
+        <div class="callout callout-tradeoff">
+          <div class="c-label">Tradeoff Accepted</div>
+          <p>In v1, subscription fees and top-up purchases are treated with the same tax logic. The distinction between SaaS subscriptions and prepaid digital goods may result in different taxability in some states. Risk of conservative over-collection accepted until scale makes the distinction financially material.</p>
+        </div>
+        <div class="callout callout-assume">
+          <div class="c-label">Assumption</div>
+          <p>Tax exemption certificate upload and validation is required before the first enterprise contract is signed.</p>
+        </div>
+      </section>
+
+      <!-- §9 Finance Reconciliation -->
+      <section class="doc-section" data-tab="7" data-subtab="7.2">
+        <a class="sec-anchor" id="sec-7-2"></a>
+        <div class="doc-divider"></div>
+        <div class="sec-eyebrow"><span class="tick"></span> 07 · Operations &nbsp;&middot;&nbsp; §9</div>
+        <h1 class="sec-title">Finance reconciliation</h1>
+        <p class="sec-framing">The finance team needs to reconcile what was billed with what was used &mdash; across subscription fees, AI credit consumption, proration adjustments, top-up purchases, tax, and enterprise overages. A billing system that can't explain AI cost variance is a liability.</p>
+
+        <div class="callout callout-decide">
+          <div class="c-label">Decision &middot; Two distinct reporting outputs</div>
+          <p><strong>1. Real-time billing dashboard</strong> (in-product, billing admins only) &mdash; current plan and billing date, per-seat AI consumption for current cycle, reserve pool status, payment method, invoice history. All views exportable as CSV. Operational view for day-to-day management.</p>
+          <p><strong>2. Automated monthly report</strong> (generated last day of each billing cycle) &mdash; invoice-level reconciliation: subscription charges with proration detail, AI consumption by seat and action type, tax line items with jurisdiction breakdown, enterprise overage charges, month-over-month variance. Available as CSV (accounting system import) and PDF (audit sign-off).</p>
+        </div>
+
+        <div class="explainer">
+          <div class="ex-label">Enterprise API requirement</div>
+          <p>Finance teams at large organisations pull billing data programmatically rather than download files manually. An API endpoint for billing data is required before the first enterprise contract is signed.</p>
+        </div>
+
+        <div class="callout callout-note">
+          <div class="c-label">Note &middot; Revenue Recognition</div>
+          <p>For annually billed subscriptions: revenue must be recognised monthly even though cash is collected upfront. For top-up credits: whether to recognise at purchase or at consumption requires finance sign-off. This document flags both as requirements to resolve before the first annual plan or credit purchase is processed.</p>
+        </div>
+
+        <div class="callout callout-assume">
+          <div class="c-label">Assumption</div>
+          <p>Monthly report format must remain consistent across months so any automation built against it remains stable.</p>
+        </div>
+      </section>
+
+      <!-- §10 Build vs Buy -->
+      <section class="doc-section" data-tab="7" data-subtab="7.3">
+        <a class="sec-anchor" id="sec-7-3"></a>
+        <div class="doc-divider"></div>
+        <div class="sec-eyebrow"><span class="tick"></span> 07 · Operations &nbsp;&middot;&nbsp; §10</div>
+        <h1 class="sec-title">Build vs. buy</h1>
+        <p class="sec-framing">At an early stage, every build decision is a decision to not build something else. The question is which problems are solved correctly by specialists and which encode core Noon business logic.</p>
+
+        <h2 class="block-title">Decision framework</h2>
+        <div class="split2">
+          <div>
+            <h4>Build when</h4>
+            <ul>
+              <li>The problem encodes core business logic specific to Noon's model</li>
+              <li>No existing tool solves it correctly for our requirements</li>
+              <li>Ownership is necessary to iterate quickly</li>
+            </ul>
+          </div>
+          <div>
+            <h4>Buy when</h4>
+            <ul>
+              <li>The problem is a commodity</li>
+              <li>The cost of building correctly is measured in months</li>
+              <li>The cost of getting it wrong is high</li>
+            </ul>
+          </div>
+        </div>
+
+        <h2 class="block-title">Build vs. buy decisions</h2>
+        <table class="tbl">
+          <thead><tr><th class="col-narrow">Component</th><th style="width:14%">Decision</th><th>Rationale</th></tr></thead>
+          <tbody>
+            <tr><td class="scenario">Payment processing</td><td><strong style="color:var(--c-tradeoff-ink)">Buy</strong> (Stripe)</td><td>PCI compliance alone makes in-house development impractical. No version of this decision where building is correct.</td></tr>
+            <tr><td class="scenario">Tax calculation</td><td><strong style="color:var(--c-tradeoff-ink)">Buy</strong></td><td>Rules change. States revise interpretations. Cost of being wrong is material. Integrate from day one.</td></tr>
+            <tr><td class="scenario">Transactional email</td><td><strong style="color:var(--c-tradeoff-ink)">Buy</strong></td><td>Email deliverability is its own engineering discipline. A low-request warning that lands in spam has failed its purpose.</td></tr>
+            <tr class="selected"><td class="scenario">Credit / request ledger</td><td><strong style="color:var(--c-decide-ink)">Build</strong></td><td>Core financial system of record. Must model subscription requests vs. purchased top-ups with different expiry rules, reserve pool allocations, per-action metadata. No off-the-shelf tool handles Noon's requirements correctly.</td></tr>
+            <tr class="selected"><td class="scenario">Metering service</td><td><strong style="color:var(--c-decide-ink)">Build</strong></td><td>Pre-flight request check and deduction logic. Validates allocation, deducts on initiation, refunds on AI call failure. Simple to build, critical to own and instrument carefully.</td></tr>
+            <tr><td class="scenario">Analytics</td><td><strong style="color:var(--c-assume-ink)">Hybrid</strong></td><td>Stripe for financial reconciliation and revenue metrics. Custom queries against the credit ledger for product-level metrics (request consumption by type, fallback activation rate, reserve pool utilisation, top-up conversion rate).</td></tr>
+          </tbody>
+        </table>
+
+        <div class="callout callout-tradeoff">
+          <div class="c-label">Tradeoff Accepted</div>
+          <p>Building the ledger means owning a financial system of record. Any bugs are Noon's problem. The upside is full control over business logic specific to Noon's model that no commodity tool can provide.</p>
+        </div>
+        <div class="callout callout-assume">
+          <div class="c-label">Assumption</div>
+          <p>The ledger is technically simple &mdash; an append-only table in a relational database where the current balance is always derived as the sum of all entries rather than stored directly. The complexity is in the business logic, not the data model.</p>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- TOC sidebar -->
+    <aside class="toc" id="toc">
+      <div class="toc-label">On this page</div>
+      <ul>
+        <li><a href="#sec-1"   data-target="1"><span class="toc-num">01</span>Summary</a></li>
+        <li><a href="#sec-2"   data-target="2"><span class="toc-num">02</span>Operating Principles</a></li>
+        <li><a href="#sec-3"   data-target="3"><span class="toc-num">03</span>Key Decisions</a></li>
+        <li><a href="#sec-4-1" data-target="4.1"><span class="toc-num">04</span>Pricing &amp; Plans</a></li>
+        <li class="sub"><a href="#sec-4-1" data-target="4.1"><span class="toc-num">§1</span>Pricing Strategy</a></li>
+        <li class="sub"><a href="#sec-4-2" data-target="4.2"><span class="toc-num">§2</span>Plan Architecture</a></li>
+        <li class="sub"><a href="#sec-4-3" data-target="4.3"><span class="toc-num">§3</span>Billing Cycles</a></li>
+        <li><a href="#sec-5-1" data-target="5.1"><span class="toc-num">05</span>Credits &amp; Metering</a></li>
+        <li class="sub"><a href="#sec-5-1" data-target="5.1"><span class="toc-num">§4</span>Billing Entity Model</a></li>
+        <li class="sub"><a href="#sec-5-2" data-target="5.2"><span class="toc-num">§5</span>Credit Architecture</a></li>
+        <li><a href="#sec-6-1" data-target="6.1"><span class="toc-num">06</span>Enforcement &amp; Transitions</a></li>
+        <li class="sub"><a href="#sec-6-1" data-target="6.1"><span class="toc-num">§6</span>Billing Boundary</a></li>
+        <li class="sub"><a href="#sec-6-2" data-target="6.2"><span class="toc-num">§7</span>Plan Transitions</a></li>
+        <li><a href="#sec-7-1" data-target="7.1"><span class="toc-num">07</span>Operations</a></li>
+        <li class="sub"><a href="#sec-7-1" data-target="7.1"><span class="toc-num">§8</span>Tax Implications</a></li>
+        <li class="sub"><a href="#sec-7-2" data-target="7.2"><span class="toc-num">§9</span>Finance Reconciliation</a></li>
+        <li class="sub"><a href="#sec-7-3" data-target="7.3"><span class="toc-num">§10</span>Build vs Buy</a></li>
+      </ul>
+    </aside>
+  </div>
+
+  <footer class="foot">
+    <span>Noon Pricing &amp; Billing System &mdash; Problem Decomposition</span>
+    <span>Internal working document</span>
+  </footer>
+
+  <script>
+    // ── Tab + subtab configuration ────────────────────────────
+    const SUBTABS = {
+      '4': [
+        { id: '4.1', label: '§1 · Pricing Strategy' },
+        { id: '4.2', label: '§2 · Plan Architecture' },
+        { id: '4.3', label: '§3 · Billing Cycles' }
+      ],
+      '5': [
+        { id: '5.1', label: '§4 · Billing Entity Model' },
+        { id: '5.2', label: '§5 · Credit Architecture' }
+      ],
+      '6': [
+        { id: '6.1', label: '§6 · Billing Boundary' },
+        { id: '6.2', label: '§7 · Plan Transitions' }
+      ],
+      '7': [
+        { id: '7.1', label: '§8 · Tax Implications' },
+        { id: '7.2', label: '§9 · Finance Reconciliation' },
+        { id: '7.3', label: '§10 · Build vs Buy' }
+      ]
+    };
+
+    const body = document.body;
+    const tabRow = document.getElementById('tab-row');
+    const subtabsWrap = document.getElementById('subtabs');
+    const subtabRow = document.getElementById('subtab-row');
+    const sections = document.querySelectorAll('.doc-section');
+    const tocLinks = document.querySelectorAll('.toc a');
+    const viewToggle = document.getElementById('view-toggle');
+
+    let state = { tab: '1', subtab: null };
+
+    function render() {
+      tabRow.querySelectorAll('.tab').forEach(t => {
+        t.dataset.on = (t.dataset.tab === state.tab) ? '1' : '0';
+      });
+      const subs = SUBTABS[state.tab];
+      if (subs && body.dataset.view === 'structured') {
+        subtabsWrap.hidden = false;
+        subtabRow.innerHTML = '';
+        subs.forEach(s => {
+          const b = document.createElement('button');
+          b.className = 'subtab';
+          b.dataset.subtab = s.id;
+          b.textContent = s.label;
+          if (s.id === state.subtab) b.dataset.on = '1';
+          b.addEventListener('click', () => {
+            state.subtab = s.id;
+            render();
+            scrollToTop();
+          });
+          subtabRow.appendChild(b);
+        });
+      } else {
+        subtabsWrap.hidden = true;
+      }
+      if (body.dataset.view === 'structured') {
+        sections.forEach(sec => {
+          const t = sec.dataset.tab;
+          const st = sec.dataset.subtab;
+          let active = (t === state.tab);
+          if (active && st) active = (st === state.subtab);
+          sec.classList.toggle('is-active', active);
+        });
+      }
+    }
+
+    function scrollToTop() {
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    }
+
+    tabRow.querySelectorAll('.tab').forEach(t => {
+      t.addEventListener('click', () => {
+        state.tab = t.dataset.tab;
+        const subs = SUBTABS[state.tab];
+        state.subtab = subs ? subs[0].id : null;
+        render();
+        scrollToTop();
+      });
+    });
+
+    viewToggle.querySelectorAll('button').forEach(b => {
+      b.addEventListener('click', () => {
+        const v = b.dataset.view;
+        body.dataset.view = v;
+        viewToggle.querySelectorAll('button').forEach(x => {
+          x.dataset.on = (x.dataset.view === v) ? '1' : '0';
+        });
+        render();
+      });
+    });
+
+    tocLinks.forEach(a => {
+      a.addEventListener('click', (e) => {
+        const target = a.dataset.target;
+        if (body.dataset.view === 'structured' && target) {
+          e.preventDefault();
+          if (target.includes('.')) {
+            state.tab = target.split('.')[0];
+            state.subtab = target;
+          } else {
+            state.tab = target;
+            const subs = SUBTABS[state.tab];
+            state.subtab = subs ? subs[0].id : null;
+          }
+          render();
+          scrollToTop();
+        }
+      });
+    });
+
+    // Doc-mode TOC active sync
+    const tocByTarget = {};
+    tocLinks.forEach(a => { tocByTarget[a.dataset.target] = a; });
+    (function setupObserver() {
+      const targets = [];
+      sections.forEach(sec => {
+        const sub = sec.dataset.subtab;
+        const tab = sec.dataset.tab;
+        const key = sub || tab;
+        targets.push({ el: sec, key });
+      });
+      const io = new IntersectionObserver((entries) => {
+        if (body.dataset.view !== 'doc') return;
+        entries.forEach(e => {
+          if (e.isIntersecting) {
+            const t = targets.find(x => x.el === e.target);
+            if (t && tocByTarget[t.key]) {
+              tocLinks.forEach(l => l.removeAttribute('data-on'));
+              tocByTarget[t.key].setAttribute('data-on', '1');
+            }
+          }
+        });
+      }, { rootMargin: '-25% 0px -65% 0px' });
+      targets.forEach(t => io.observe(t.el));
+    })();
+
+    render();
+  </script>
+</body>
+</html>
